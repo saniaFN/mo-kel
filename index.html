@@ -1,0 +1,2407 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MO-KEL - Mobile Bengkel</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/ikonmo-kel/logo.png">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+        }
+
+        .dark-mode .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom-color: #0f3460;
+        }
+
+        .dark-mode .service-card,
+        .dark-mode .feature-card,
+        .dark-mode .review-card,
+        .dark-mode .team-card,
+        .dark-mode .mechanic-card {
+            background-color: rgba(26, 38, 62, 0.95);
+            border-color: #0f3460;
+            color: #ffffff;
+        }
+
+        .dark-mode .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-top-color: #0f3460;
+        }
+
+        .dark-mode input,
+        .dark-mode textarea,
+        .dark-mode select {
+            background-color: #2a3a5a;
+            border-color: #0f3460;
+            color: #ffffff;
+        }
+
+        .dark-mode .calculator-result,
+        .dark-mode .diagnosis-result {
+            background-color: rgba(26, 38, 62, 0.95);
+            border-color: #FF5722;
+            color: #ffffff;
+        }
+
+        .dark-mode .nav-link {
+            color: #ffffff !important;
+        }
+
+        .dark-mode .nav-link.active-nav {
+            color: #FF7043 !important;
+        }
+
+        .dark-mode .page-section {
+            color: #ffffff;
+        }
+
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode h4,
+        .dark-mode h5,
+        .dark-mode h6 {
+            color: #FF7043 !important;
+        }
+
+        .dark-mode p,
+        .dark-mode span,
+        .dark-mode li,
+        .dark-mode div {
+            color: #e0e0e0;
+        }
+
+        .dark-mode .bg-white {
+            background-color: rgba(26, 38, 62, 0.95) !important;
+        }
+
+        .dark-mode .text-gray-600,
+        .dark-mode .text-gray-700 {
+            color: #b0b0b0 !important;
+        }
+
+        .dark-mode .border-gray-100,
+        .dark-mode .border-gray-300 {
+            border-color: #0f3460 !important;
+        }
+
+        .dark-mode .hero-placeholder {
+            background: linear-gradient(135deg, #2a3a5a 0%, #1a2a4a 100%);
+            border-color: #FF7043;
+        }
+
+        .dark-mode .stats-highlight {
+            background: linear-gradient(135deg, #FF5722 0%, #E64A19 100%);
+        }
+
+        .dark-mode .bg-orange-50 {
+            background-color: rgba(26, 38, 62, 0.8) !important;
+        }
+
+        .dark-mode .bg-orange-100 {
+            background-color: rgba(26, 38, 62, 0.9) !important;
+        }
+
+        .dark-mode .bg-yellow-50,
+        .dark-mode .bg-green-50,
+        .dark-mode .bg-red-50 {
+            background-color: rgba(26, 38, 62, 0.8) !important;
+        }
+
+        .dark-mode .tracking-map {
+            background: linear-gradient(135deg, #2a3a5a 0%, #1a2a4a 100%);
+        }
+
+        .dark-mode .modal-content {
+            background: #1a2a4a !important;
+            color: #ffffff;
+        }
+
+        .dark-mode .modal-content h2,
+        .dark-mode .modal-content h3,
+        .dark-mode .modal-content h4 {
+            color: #FF7043 !important;
+        }
+
+        .dark-mode .modal-content input,
+        .dark-mode .modal-content textarea,
+        .dark-mode .modal-content select {
+            background-color: #2a3a5a;
+            border-color: #0f3460;
+            color: #ffffff;
+        }
+
+        .dark-mode .modal-content label {
+            color: #e0e0e0;
+        }
+
+        .dark-mode .progress-bar {
+            background: #0f3460;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e0e0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-content {
+            padding-top: 80px;
+            min-height: calc(100% - 400px);
+        }
+
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,87,34,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 87, 34, 0.3);
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #FF5722, #FF7043);
+            transition: width 0.3s ease;
+        }
+
+        .feature-card:hover::after {
+            width: 100%;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05) rotateZ(1deg);
+        }
+
+        .review-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .team-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card img {
+            transition: transform 0.4s ease;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 87, 34, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #E64A19 0%, #FF5722 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.4);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 0 8px 30px rgba(255, 87, 34, 0.7);
+        }
+
+        .admin-chat-toggle {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .admin-chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.7);
+        }
+
+        .chatbot-window, .admin-chat-window {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 500px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+            border: 3px solid #FF5722;
+        }
+
+        @media (max-width: 1024px) {
+            .chatbot-window, .admin-chat-window {
+                width: 400px;
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-window, .admin-chat-window {
+                width: calc(100% - 40px);
+                height: 500px;
+                right: 20px;
+            }
+        }
+
+        .admin-chat-window {
+            border-color: #4CAF50;
+        }
+
+        .dark-mode .chatbot-window,
+        .dark-mode .admin-chat-window {
+            background: white;
+            border: 3px solid #FF5722;
+        }
+
+        .dark-mode .admin-chat-window {
+            border-color: #4CAF50;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-chat-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(to bottom, #fff 0%, #f9f9f9 100%);
+        }
+
+        .dark-mode .chatbot-messages {
+            background: linear-gradient(to bottom, #fff 0%, #f9f9f9 100%);
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .chat-bubble {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chat-bubble.bot {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            color: #333;
+            border-bottom-left-radius: 4px;
+        }
+
+        .dark-mode .chat-bubble.bot {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            color: #333;
+        }
+
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.admin {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chatbot-input-area {
+            padding: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+
+        .dark-mode .chatbot-input-area {
+            border-top-color: #e0e0e0;
+            background: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dark-mode .modal-content {
+            background: white;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: 2px solid #FF5722;
+            background: transparent;
+            color: #FF5722;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .dark-mode .theme-toggle {
+            border-color: #FF7043;
+            color: #ffffff;
+        }
+
+        .theme-toggle:hover {
+            background: #FF5722;
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .dark-mode .theme-toggle:hover {
+            background: #FF7043;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #f44336;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .calculator-result, .diagnosis-result {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #FF5722;
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.2);
+        }
+
+        .loyalty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #333;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF5722 0%, #FF7043 100%);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+        }
+
+        .floating-decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 8px 0;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF5722;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #FF5722;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active-nav {
+            color: #FF5722;
+            font-weight: 700;
+        }
+
+        .nav-link.active-nav::after {
+            width: 100%;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .emergency-btn {
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            animation: emergencyPulse 1.5s infinite;
+        }
+
+        @keyframes emergencyPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(244, 67, 54, 0); }
+        }
+
+        .tracking-map {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tracking-marker {
+            animation: markerBounce 2s infinite;
+        }
+
+        @keyframes markerBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .stats-highlight {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 87, 34, 0.3);
+            margin-bottom: 50px;
+        }
+
+        .auth-button {
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            border: 2px solid #FF5722;
+            color: #FF5722;
+            background: transparent;
+        }
+
+        .login-btn:hover {
+            background: #FF5722;
+            color: white;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            color: white;
+            border: none;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #E64A19 0%, #FF5722 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+        }
+
+        .dark-mode .login-btn {
+            border-color: #FF7043;
+            color: #ffffff;
+        }
+
+        .dark-mode .login-btn:hover {
+            background: #FF7043;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 0 !important;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 8px !important;
+            }
+            
+            .nav-link {
+                font-size: 13px;
+            }
+
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+                margin-top: 8px;
+            }
+
+            .auth-button {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .navbar .container {
+                max-width: 1400px;
+            }
+        }
+
+        .hero-placeholder {
+            background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            border: 4px solid #FF5722;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .hero-icon {
+            font-size: 120px;
+            animation: floatHero 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .mechanic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .mechanic-card:hover {
+            border-color: #FF5722;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.2);
+        }
+
+        .mechanic-card.selected {
+            border-color: #FF5722;
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+        }
+
+        .verified-badge {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body><!-- Navbar -->
+  <nav class="navbar">
+   <div class="container mx-auto px-6 py-3">
+    <div class="flex items-center justify-between gap-4">
+     <div class="flex items-center gap-3"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/ikonmo-kel/logo.png" alt="MO-KEL Logo" class="h-12"> <span class="text-2xl font-bold" style="color: #FF5722;">MO-KEL</span>
+     </div>
+     <div class="flex items-center gap-6 nav-links"><a href="#beranda" class="nav-link">Beranda</a> <a href="#info" class="nav-link">Info</a> <a href="#kalkulator" class="nav-link">Kalkulator</a> <a href="#diagnosis" class="nav-link">Diagnosis</a> <a href="#pesan" class="nav-link">Pesan Servis</a> <a href="#tracking" class="nav-link">Tracking</a> <a href="#dashboard" class="nav-link">Dashboard</a>
+     </div>
+     <div class="flex items-center gap-3 auth-buttons"><button onclick="showLogin()" class="auth-button login-btn" id="loginBtn">Masuk</button> <button onclick="showRegister()" class="auth-button register-btn" id="registerBtn">Daftar</button> <button id="themeToggle" class="theme-toggle"> <i class="fas fa-sun"></i> </button> <button onclick="showNotifications()" class="relative p-2 hover:bg-orange-100 rounded-full transition"> <i class="fas fa-bell text-xl" style="color: #FF5722;"></i> <span class="notification-badge">3</span> </button> <button onclick="showEmergency()" class="emergency-btn text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2"> <i class="fas fa-exclamation-triangle"></i> Darurat </button>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <div class="page-content"><!-- Beranda Page -->
+   <section id="beranda" class="page-section py-24 px-6 relative overflow-hidden" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);">
+    <div class="floating-decoration" style="width: 200px; height: 200px; background: #FF5722; top: 10%; left: 5%;"></div>
+    <div class="floating-decoration" style="width: 150px; height: 150px; background: #FF7043; bottom: 10%; right: 10%; animation-delay: 2s;"></div>
+    <div class="container mx-auto relative z-10">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+       <h1 class="text-6xl font-bold mb-6 leading-tight" style="color: #FF5722;" id="heroTitle">Bengkel &amp; Montir Datang ke Lokasi Anda</h1>
+       <p class="text-xl mb-8 text-gray-700 leading-relaxed" id="heroSubtitle">Layanan darurat 24/7 untuk motor dan mobil Anda. Ban pecah? Mogok? Tambal ban? Cukup pesan, montir terdekat siap membantu!</p>
+       <div class="flex gap-4 flex-wrap"><button onclick="navigateTo('pesan')" class="btn-primary text-white px-8 py-4 rounded-lg font-bold text-lg relative z-10">Pesan Sekarang</button> <button onclick="navigateTo('kalkulator')" class="bg-white text-orange-600 border-2 border-orange-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-50 transition">Hitung Biaya</button>
+       </div>
+      </div>
+      <div class="flex justify-center">
+       <div class="hero-placeholder w-full">
+        <div class="text-center relative z-10">
+         <div class="hero-icon">
+          🔧
+         </div>
+         <p class="text-2xl font-bold mt-4" style="color: #FF5722;">MO-KEL</p>
+         <p class="text-lg text-gray-700">Bengkel Mobile Terpercaya</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Tentang MO-KEL di Beranda -->
+    <div class="container mx-auto max-w-5xl mt-24">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;" id="aboutTitle">Apa itu MO-KEL?</h2>
+     <p class="text-xl text-center text-gray-700 mb-12 leading-relaxed" id="aboutDescription">MO-KEL adalah platform inovatif yang menghubungkan Anda dengan bengkel dan montir profesional terdekat. Kami hadir untuk memberikan solusi cepat saat kendaraan Anda mengalami masalah, dari ban pecah, mogok, hingga service rutin - kapan saja dan di mana saja.</p>
+     <div class="grid md:grid-cols-3 gap-8 mt-16">
+      <div class="text-center transform transition hover:scale-105">
+       <div class="bg-gradient-to-br from-orange-100 to-orange-200 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><span class="text-5xl">🌐</span>
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">1. Pesan via Website</h3>
+       <p class="text-gray-600 text-lg">Pilih layanan yang Anda butuhkan melalui website dengan mudah</p>
+      </div>
+      <div class="text-center transform transition hover:scale-105">
+       <div class="bg-gradient-to-br from-orange-100 to-orange-200 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><span class="text-5xl">🔧</span>
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">2. Montir Datang</h3>
+       <p class="text-gray-600 text-lg">Montir terdekat akan segera menuju lokasi Anda dengan peralatan lengkap</p>
+      </div>
+      <div class="text-center transform transition hover:scale-105">
+       <div class="bg-gradient-to-br from-orange-100 to-orange-200 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><span class="text-5xl">✅</span>
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">3. Selesai!</h3>
+       <p class="text-gray-600 text-lg">Kendaraan Anda diperbaiki dengan cepat, profesional, dan harga transparan</p>
+      </div>
+     </div>
+    </div><!-- Keunggulan di Beranda -->
+    <div class="container mx-auto mt-24">
+     <h2 class="text-5xl font-bold text-center mb-16" style="color: #FF5722;">Keunggulan MO-KEL</h2>
+     <div class="grid md:grid-cols-4 gap-8">
+      <div class="feature-card bg-white p-8 rounded-xl shadow-lg text-center">
+       <div class="text-6xl mb-4">
+        ⚡
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">Respons Cepat</h3>
+       <p class="text-gray-600 text-lg">Montir siap dalam 15 menit</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-xl shadow-lg text-center">
+       <div class="text-6xl mb-4">
+        🌍
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">Lacak Real-Time</h3>
+       <p class="text-gray-600 text-lg">Pantau kedatangan montir di peta</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-xl shadow-lg text-center">
+       <div class="text-6xl mb-4">
+        💯
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">Terverifikasi</h3>
+       <p class="text-gray-600 text-lg">Montir profesional berpengalaman</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-xl shadow-lg text-center">
+       <div class="text-6xl mb-4">
+        💰
+       </div>
+       <h3 class="font-bold text-2xl mb-3" style="color: #FF5722;">Harga Transparan</h3>
+       <p class="text-gray-600 text-lg">Tidak ada biaya tersembunyi</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Info Page -->
+   <section id="info" class="page-section py-20 px-6" style="display: none;">
+    <div class="container mx-auto"><!-- Jam Operasional & Kontak -->
+     <div class="max-w-4xl mx-auto mb-20">
+      <h2 class="text-5xl font-bold text-center mb-12" style="color: #FF5722;">📞 Informasi Kontak</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="text-center mb-6">
+         <div class="text-6xl mb-4">
+          🕐
+         </div>
+         <h3 class="font-bold text-3xl mb-2" style="color: #FF5722;">Jam Operasional</h3>
+        </div>
+        <div class="space-y-3 text-center">
+         <p class="text-2xl font-bold text-gray-700">24 Jam / 7 Hari</p>
+         <p class="text-lg text-gray-600">Senin - Minggu</p>
+         <p class="text-lg text-gray-600">Termasuk Hari Libur</p>
+         <div class="mt-6 p-4 bg-orange-50 rounded-lg">
+          <p class="text-sm text-gray-700">🚨 Layanan Darurat Tersedia Kapan Saja!</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="text-center mb-6">
+         <div class="text-6xl mb-4">
+          📱
+         </div>
+         <h3 class="font-bold text-3xl mb-2" style="color: #FF5722;">Hubungi Kami</h3>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-lg"><i class="fas fa-phone text-2xl" style="color: #FF5722;"></i>
+          <div>
+           <p class="text-sm text-gray-600">Telepon / WhatsApp</p><button onclick="toggleAdminChat()" class="font-bold text-lg text-orange-600 hover:text-orange-700">Via Chat Admin</button>
+          </div>
+         </div>
+         <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-lg"><i class="fas fa-envelope text-2xl" style="color: #FF5722;"></i>
+          <div>
+           <p class="text-sm text-gray-600">Email</p>
+           <p class="font-bold text-lg">support@mo-kel.com</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-lg"><i class="fas fa-map-marker-alt text-2xl" style="color: #FF5722;"></i>
+          <div>
+           <p class="text-sm text-gray-600">Jangkauan Area</p>
+           <p class="font-bold text-lg">Jakarta, Medan, Batam</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Tim Pendiri -->
+     <div class="mb-20">
+      <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">👥 Tim Pendiri MO-KEL</h2>
+      <p class="text-center text-xl text-gray-700 mb-12">Kenalan dengan tim yang membuat MO-KEL jadi kenyataan!</p>
+      <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8"><!-- Sania -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/sania.jpg" alt="Sania Febriani Nasution" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Sania Febriani Nasution</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Technology Officer</p>
+        <p class="text-center text-sm text-gray-500">(CTO)</p>
+       </div><!-- Helen -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/helen.jpeg" alt="Helen Marturia Hulu" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Helen Marturia Hulu</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Operating Officer</p>
+        <p class="text-center text-sm text-gray-500">(COO)</p>
+       </div><!-- Puan -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/puan.jpeg" alt="Puan Adea Zahwa" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Puan Adea Zahwa</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Financial Officer</p>
+        <p class="text-center text-sm text-gray-500">(CFO)</p>
+       </div><!-- Jepfri -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/jepfri.jpeg" alt="Jepfri Lumbangaol" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Jepfri Lumbangaol</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Information Officer</p>
+        <p class="text-center text-sm text-gray-500">(CIO)</p>
+       </div><!-- Annisa -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/balqis.jpeg" alt="Annisa Balqis Siregar" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Annisa Balqis Siregar</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Human Resources Officer</p>
+        <p class="text-center text-sm text-gray-500">(CHRO)</p>
+       </div><!-- Christina -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/christina.jpeg" alt="Christina Kenika" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Christina Kenika</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Legal Officer</p>
+        <p class="text-center text-sm text-gray-500">(CLO)</p>
+       </div><!-- Maria -->
+       <div class="team-card bg-white p-6 rounded-2xl shadow-xl border-2 border-orange-200">
+        <div class="overflow-hidden rounded-xl mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/maria.jpeg" alt="Maria Oktriana Tangkas" class="w-full h-64 object-cover">
+        </div>
+        <h4 class="font-bold text-xl mb-2 text-center" style="color: #FF5722;">Maria Oktriana Tangkas</h4>
+        <p class="text-center text-gray-600 font-semibold mb-2">Chief Marketing Officer</p>
+        <p class="text-center text-sm text-gray-500">(CMO)</p>
+       </div>
+      </div>
+     </div><!-- Testimoni Pelanggan -->
+     <div class="mb-12"><!-- Stats Highlight -->
+      <div class="stats-highlight max-w-4xl mx-auto">
+       <div class="text-7xl font-extrabold mb-4">
+        100,000+
+       </div>
+       <h2 class="text-4xl font-bold mb-3">Pengguna di Seluruh Indonesia</h2>
+       <p class="text-xl opacity-90">Dipercaya oleh ribuan pelanggan untuk solusi kendaraan darurat mereka!</p>
+      </div>
+      <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">⭐ Apa Kata Mereka?</h2>
+      <p class="text-center text-xl text-gray-700 mb-12">Berikut beberapa review dari pelanggan setia kami</p>
+     </div>
+     <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6"><!-- Wonyoung -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/wonyoung%20racing.jpg" alt="Wonyoung Racing" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Wonyoung Racing</h4>
+         <p class="text-xs text-gray-500">📍 Jakarta</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Responya cepat, abang montirnya ganteng coy ahay ahay 😍</p>
+      </div><!-- Jisung -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/jisung%20pacar%20sania.jpg" alt="Jisung Pacar Sania" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Jisung Pacar Sania</h4>
+         <p class="text-xs text-gray-500">📍 Batam</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Pengalaman menyenangkan banget pakai mo-kel ini the best lah, kalo kena musibah lagi dah tau pakai apa 👍</p>
+      </div><!-- Juki -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/juki%20balap.jpg" alt="Juki Balap" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Juki Balap</h4>
+         <p class="text-xs text-gray-500">📍 Medan</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Malu banget tadi motor mogok pas balap untung ada mo-kel 🏍️</p>
+      </div><!-- Lisa -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/lisa%20gangstar.jpg" alt="Lisa Gangstar" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Lisa Gangstar</h4>
+         <p class="text-xs text-gray-500">📍 Jakarta</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Mo-kelnya baik, adminnya baik, abang montirnya baik tapi aku jahat jadi bintang 1 😈</p>
+      </div><!-- Jaehyun -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/jaehyun%20besi.jpg" alt="Jaehyun Besi" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Jaehyun Besi</h4>
+         <p class="text-xs text-gray-500">📍 Medan</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Bagus nih ada besi-besinya tergiur dikit tadi besi abang montirnya untung ga ke ambil 🔧</p>
+      </div><!-- Jihyo -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/JIHYO%20prabot.jpg" alt="Jihyo Prabot" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Jihyo Prabot</h4>
+         <p class="text-xs text-gray-500">📍 Medan (Pajak Sambu)</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Baru aja parkir di pajak sambu pelak udah hilang sama knalpot untung aja ada mo-kel kalau gak, gatau mau minta tolong siapa 😭</p>
+      </div><!-- Jypapi -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/347cedb2293e02f252b1162e0f26eff43c4aa7d4/Jyp%20opparr.jpg" alt="Jypapi" class="w-14 h-14 rounded-full object-cover mr-4 border-2 border-orange-500">
+        <div>
+         <h4 class="font-bold">Jypapi</h4>
+         <p class="text-xs text-gray-500">📍 Batam</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Enaknya service bulanan ga perlu ke bengkel, tinggal pesan dari mo-kel rumah serasa punya bengkel pribadi top deh 👍</p>
+      </div><!-- Budi -->
+      <div class="review-card bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100">
+       <div class="flex items-center mb-4">
+        <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mr-4"><span class="text-2xl">👨</span>
+        </div>
+        <div>
+         <h4 class="font-bold">Budi Santoso</h4>
+         <p class="text-xs text-gray-500">📍 Jakarta</p>
+         <div class="text-yellow-500 text-lg">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-600">Pelayanan sangat cepat! Motor saya mogok di jalan, dalam 10 menit montir sudah datang. Recommended!</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Kalkulator Page -->
+   <section id="kalkulator" class="page-section py-20 px-6" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); display: none;">
+    <div class="container mx-auto max-w-4xl">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">💰 Kalkulator Harga Estimasi</h2>
+     <p class="text-center text-xl text-gray-700 mb-12">Dapatkan estimasi biaya transparan sebelum booking</p>
+     <div class="bg-white p-8 rounded-2xl shadow-2xl border-3 border-orange-500">
+      <form id="calculatorForm" onsubmit="calculatePrice(event)">
+       <div class="mb-6"><label for="vehicleCategory" class="block font-bold text-lg mb-3" style="color: #FF5722;">Jenis Kendaraan:</label> <select id="vehicleCategory" onchange="updateVehicleTypes()" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"> <option value="">Pilih Jenis Kendaraan</option> <option value="motor">🏍️ Motor (Roda 2)</option> <option value="mobil">🚗 Mobil (Roda 4)</option> </select>
+       </div>
+       <div id="vehicleTypeSection" class="mb-6" style="display: none;"><label for="vehicleType" class="block font-bold text-lg mb-3" style="color: #FF5722;">Tipe Kendaraan:</label> <select id="vehicleType" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"> <option value="">Pilih Tipe</option> </select>
+       </div>
+       <div class="mb-6"><label for="serviceType" class="block font-bold text-lg mb-3" style="color: #FF5722;">Layanan:</label> <select id="serviceType" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"> <option value="">Pilih Layanan</option> <option value="tambal">🔧 Tambal Ban</option> <option value="ganti">🛞 Ganti Ban</option> <option value="service">⚙️ Service Rutin</option> <option value="oli">🛢️ Ganti Oli</option> <option value="aki">🔋 Ganti Aki</option> <option value="rem">🛑 Service Rem</option> <option value="mogok">🚨 Darurat Mogok</option> <option value="lengkap">✅ Service Lengkap</option> </select>
+       </div><button type="submit" class="btn-primary text-white px-8 py-4 rounded-lg w-full font-bold text-xl relative z-10">Hitung Estimasi</button>
+      </form>
+      <div id="calculatorResult" style="display: none;" class="calculator-result mt-6">
+       <h3 class="font-bold text-2xl mb-4 text-center" style="color: #FF5722;">Estimasi Biaya</h3>
+       <div class="text-center mb-4">
+        <div class="text-4xl font-bold mb-2" style="color: #FF5722;" id="priceRange"></div>
+        <div class="text-sm text-gray-600 italic" id="priceNote"></div>
+       </div>
+       <div class="bg-white p-4 rounded-lg mt-4">
+        <p class="text-sm text-gray-700 text-center leading-relaxed">💡 <strong>Catatan:</strong> Ini adalah estimasi biaya minimal yang mungkin Anda keluarkan. Biaya aktual akan disesuaikan dengan tingkat kerusakan dan kondisi kendaraan Anda setelah pemeriksaan teknisi di lokasi.</p>
+       </div><button onclick="navigateTo('pesan')" class="btn-primary text-white px-6 py-3 rounded-lg w-full mt-4 font-bold relative z-10">Lanjut Pesan Servis</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Diagnosis Page -->
+   <section id="diagnosis" class="page-section py-20 px-6" style="display: none;">
+    <div class="container mx-auto max-w-4xl">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">🔍 Diagnosis Mandiri</h2>
+     <p class="text-center text-xl text-gray-700 mb-12">Temukan masalah kendaraan Anda dengan sistem tanya jawab interaktif</p>
+     <div class="bg-white p-8 rounded-2xl shadow-2xl border-3 border-orange-500">
+      <div id="diagnosisSteps">
+       <div class="diagnosis-step active">
+        <h3 class="font-bold text-2xl mb-4" style="color: #FF5722;">Apa masalah utama kendaraan Anda?</h3>
+        <div class="grid md:grid-cols-2 gap-4"><button onclick="diagnosisNext('mogok')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           🚫
+          </div>
+          <div class="font-bold text-lg">
+           Kendaraan Mogok / Tidak Bisa Menyala
+          </div></button> <button onclick="diagnosisNext('ban')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           🛞
+          </div>
+          <div class="font-bold text-lg">
+           Masalah Ban (Pecah/Bocor/Kempes)
+          </div></button> <button onclick="diagnosisNext('suara')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           🔊
+          </div>
+          <div class="font-bold text-lg">
+           Suara Aneh / Berisik
+          </div></button> <button onclick="diagnosisNext('getaran')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           📳
+          </div>
+          <div class="font-bold text-lg">
+           Getaran Tidak Normal
+          </div></button> <button onclick="diagnosisNext('rem')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           🛑
+          </div>
+          <div class="font-bold text-lg">
+           Rem Tidak Pakem / Bunyi
+          </div></button> <button onclick="diagnosisNext('asap')" class="p-6 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition text-left">
+          <div class="text-4xl mb-2">
+           💨
+          </div>
+          <div class="font-bold text-lg">
+           Asap Berlebihan
+          </div></button>
+        </div>
+       </div>
+      </div>
+      <div id="diagnosisResult" style="display: none;" class="diagnosis-result">
+       <div class="text-center mb-6">
+        <div class="text-6xl mb-4" id="diagnosisIcon"></div>
+        <h3 class="font-bold text-3xl mb-3" style="color: #FF5722;" id="diagnosisTitle"></h3>
+        <p class="text-xl text-gray-700 mb-6" id="diagnosisDescription"></p>
+       </div>
+       <div class="bg-white p-6 rounded-lg mb-4">
+        <h4 class="font-bold text-lg mb-3" style="color: #FF5722;">Layanan yang Disarankan:</h4>
+        <ul class="space-y-2" id="diagnosisSuggestions"></ul>
+       </div>
+       <div class="flex gap-4"><button onclick="resetDiagnosis()" class="bg-gray-500 text-white px-6 py-3 rounded-lg font-bold flex-1 hover:bg-gray-600 transition">Diagnosis Ulang</button> <button onclick="navigateTo('pesan')" class="btn-primary text-white px-6 py-3 rounded-lg font-bold flex-1 relative z-10">Pesan Sekarang</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Pesan Servis Page -->
+   <section id="pesan" class="page-section py-20 px-6" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); display: none;">
+    <div class="container mx-auto max-w-4xl">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">📱 Pesan Servis Multi-Layanan</h2>
+     <p class="text-center text-xl text-gray-700 mb-12">Pesan beberapa layanan sekaligus dalam satu booking</p>
+     <div class="bg-white p-8 rounded-2xl shadow-2xl">
+      <form id="orderForm" onsubmit="submitOrder(event)">
+       <div class="mb-6"><label class="block font-bold text-lg mb-3" style="color: #FF5722;">Pilih Layanan (bisa lebih dari satu):</label>
+        <div class="grid md:grid-cols-2 gap-3"><label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="tambal" class="mr-3 w-5 h-5"> <span>🔧 Tambal Ban</span> </label> <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="ganti_ban" class="mr-3 w-5 h-5"> <span>🛞 Ganti Ban</span> </label> <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="service" class="mr-3 w-5 h-5"> <span>⚙️ Service Rutin</span> </label> <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="oli" class="mr-3 w-5 h-5"> <span>🛢️ Ganti Oli</span> </label> <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="aki" class="mr-3 w-5 h-5"> <span>🔋 Ganti Aki</span> </label> <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-orange-500 transition"> <input type="checkbox" name="services" value="rem" class="mr-3 w-5 h-5"> <span>🛑 Service Rem</span> </label>
+        </div>
+       </div>
+       <div class="mb-6"><label for="orderVehicleType" class="block font-bold text-lg mb-3" style="color: #FF5722;">Jenis Kendaraan:</label> <input type="text" id="orderVehicleType" placeholder="Contoh: Honda Beat, Toyota Avanza" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg">
+       </div>
+       <div class="mb-6"><label for="problem" class="block font-bold text-lg mb-3" style="color: #FF5722;">Keluhan/Masalah:</label> <textarea id="problem" rows="4" placeholder="Jelaskan masalah kendaraan Anda secara detail" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"></textarea>
+       </div>
+       <div class="mb-6"><label for="location" class="block font-bold text-lg mb-3" style="color: #FF5722;">Lokasi:</label> <input type="text" id="location" placeholder="Alamat lengkap atau patokan" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg">
+       </div>
+       <div class="mb-6"><label for="phone" class="block font-bold text-lg mb-3" style="color: #FF5722;">Nomor Telepon:</label> <input type="tel" id="phone" placeholder="0800-0000-0000" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg">
+       </div>
+       <div class="mb-6"><label for="scheduleType" class="block font-bold text-lg mb-3" style="color: #FF5722;">Waktu Layanan:</label> <select id="scheduleType" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"> <option value="now">🚨 Sekarang (Darurat)</option> <option value="schedule">📅 Jadwalkan</option> </select>
+       </div><button type="submit" class="btn-primary text-white px-8 py-4 rounded-lg w-full font-bold text-xl relative z-10">Konfirmasi Pesanan</button>
+      </form>
+     </div>
+    </div>
+   </section><!-- Tracking Page -->
+   <section id="tracking" class="page-section py-20 px-6" style="display: none;">
+    <div class="container mx-auto max-w-5xl">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">🗺️ Live Tracking Real-Time</h2>
+     <p class="text-center text-xl text-gray-700 mb-12">Pantau pergerakan teknisi Anda secara langsung</p>
+     <div class="bg-white p-8 rounded-2xl shadow-2xl">
+      <div class="mb-6"><label for="trackingNumber" class="block font-bold text-lg mb-3" style="color: #FF5722;">Nomor Pesanan:</label>
+       <div class="flex gap-3"><input type="text" id="trackingNumber" placeholder="Masukkan nomor pesanan Anda" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg"> <button onclick="trackOrder()" class="btn-primary text-white px-8 py-3 rounded-lg font-bold text-lg relative z-10">Lacak</button>
+       </div>
+      </div>
+      <div id="trackingResult" style="display: none;">
+       <div class="bg-orange-50 p-6 rounded-xl mb-6 border-2 border-orange-200">
+        <h3 class="font-bold text-2xl mb-4 flex items-center gap-2" style="color: #FF5722;"><span class="text-3xl">📦</span> Status Pesanan</h3>
+        <div class="space-y-4">
+         <div class="flex items-center gap-3">
+          <div class="w-4 h-4 bg-green-500 rounded-full animate-pulse"></div><span class="font-medium text-lg">✅ Pesanan Diterima</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <div class="w-4 h-4 bg-green-500 rounded-full animate-pulse"></div><span class="font-medium text-lg">🚗 Teknisi Menuju Lokasi</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <div class="w-4 h-4 bg-orange-400 rounded-full animate-pulse"></div><span class="font-medium text-lg">⏱️ Estimasi Tiba: <strong>12 menit</strong></span>
+         </div>
+        </div>
+       </div>
+       <div class="tracking-map relative h-96 rounded-xl overflow-hidden shadow-lg">
+        <div class="absolute inset-0 flex items-center justify-center">
+         <div class="text-center z-10">
+          <div class="text-7xl mb-4 tracking-marker">
+           📍
+          </div>
+          <p class="text-gray-800 font-bold text-2xl mb-2">Peta Live Tracking</p>
+          <div class="bg-white/90 p-4 rounded-lg shadow-lg inline-block">
+           <p class="text-lg font-semibold mb-1">👨‍🔧 Teknisi: Budi Santoso</p>
+           <p class="text-md text-gray-600">📏 Jarak: 2.5 km dari lokasi Anda</p>
+           <p class="text-md text-gray-600">🚙 Kendaraan: Motor Honda Vario (B 1234 XYZ)</p>
+          </div>
+         </div><!-- Decorative map elements -->
+         <div class="absolute top-10 left-10 w-16 h-16 bg-green-400 rounded-full opacity-30"></div>
+         <div class="absolute bottom-20 right-20 w-20 h-20 bg-blue-400 rounded-full opacity-30"></div>
+         <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-orange-400 rounded-full opacity-30"></div>
+        </div><button onclick="callTechnician()" class="absolute bottom-6 right-6 bg-green-500 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-green-600 transition flex items-center gap-2 z-20"> <i class="fas fa-phone"></i> Hubungi Teknisi </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Dashboard Page -->
+   <section id="dashboard" class="page-section py-20 px-6" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); display: none;">
+    <div class="container mx-auto max-w-6xl">
+     <h2 class="text-5xl font-bold text-center mb-6" style="color: #FF5722;">🎮 Dashboard &amp; Program Loyalitas</h2>
+     <p class="text-center text-xl text-gray-700 mb-12">Kumpulkan poin, naik level, dan dapatkan rewards menarik!</p>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Loyalty Status -->
+      <div class="bg-white p-8 rounded-2xl shadow-2xl">
+       <h3 class="font-bold text-2xl mb-6 text-center" style="color: #FF5722;">Status Loyalitas Anda</h3>
+       <div class="text-center mb-6">
+        <div class="loyalty-badge text-2xl mb-4"><span>🏆</span> <span>Level Gold</span>
+        </div>
+        <p class="text-6xl font-bold mb-2" style="color: #FF5722;">850</p>
+        <p class="text-gray-600 text-lg">Poin Anda</p>
+       </div>
+       <div class="mb-6">
+        <div class="flex justify-between mb-2"><span class="font-bold">Menuju Level Platinum</span> <span class="font-bold" style="color: #FF5722;">85%</span>
+        </div>
+        <div class="progress-bar">
+         <div class="progress-fill" style="width: 85%;"></div>
+        </div>
+        <p class="text-sm text-gray-600 mt-2">150 poin lagi untuk naik level!</p>
+       </div>
+       <div class="space-y-3">
+        <div class="flex justify-between items-center p-4 bg-orange-50 rounded-lg"><span class="font-bold">Total Service</span> <span class="text-2xl font-bold" style="color: #FF5722;">12x</span>
+        </div>
+        <div class="flex justify-between items-center p-4 bg-orange-50 rounded-lg"><span class="font-bold">Referral Berhasil</span> <span class="text-2xl font-bold" style="color: #FF5722;">5 orang</span>
+        </div>
+       </div>
+      </div><!-- Rewards -->
+      <div class="bg-white p-8 rounded-2xl shadow-2xl">
+       <h3 class="font-bold text-2xl mb-6 text-center" style="color: #FF5722;">Tukar Poin dengan Rewards</h3>
+       <div class="space-y-4 max-h-96 overflow-y-auto">
+        <div class="p-4 border-2 border-orange-200 rounded-xl hover:border-orange-500 transition cursor-pointer">
+         <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg">🎟️ Diskon 10%</span> <span class="loyalty-badge text-sm">100 poin</span>
+         </div>
+         <p class="text-sm text-gray-600">Diskon 10% untuk service berikutnya</p>
+        </div>
+        <div class="p-4 border-2 border-orange-200 rounded-xl hover:border-orange-500 transition cursor-pointer">
+         <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg">🔧 Tambal Ban Gratis</span> <span class="loyalty-badge text-sm">200 poin</span>
+         </div>
+         <p class="text-sm text-gray-600">1x tambal ban gratis</p>
+        </div>
+        <div class="p-4 border-2 border-orange-200 rounded-xl hover:border-orange-500 transition cursor-pointer">
+         <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg">🛢️ Ganti Oli Gratis</span> <span class="loyalty-badge text-sm">400 poin</span>
+         </div>
+         <p class="text-sm text-gray-600">1x ganti oli gratis (motor)</p>
+        </div>
+        <div class="p-4 border-2 border-orange-200 rounded-xl hover:border-orange-500 transition cursor-pointer">
+         <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg">⚙️ Service Lengkap Gratis</span> <span class="loyalty-badge text-sm">800 poin</span>
+         </div>
+         <p class="text-sm text-gray-600">1x service lengkap gratis</p>
+        </div>
+        <div class="p-4 border-2 border-orange-200 rounded-xl hover:border-orange-500 transition cursor-pointer opacity-50">
+         <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg">🏆 Membership Premium</span> <span class="loyalty-badge text-sm">1500 poin</span>
+         </div>
+         <p class="text-sm text-gray-600">Akses ke layanan premium selama 1 tahun</p>
+         <p class="text-xs text-red-600 mt-1">⚠️ Poin Anda belum cukup</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Prediksi Perawatan -->
+     <div class="bg-white p-8 rounded-2xl shadow-2xl mt-8">
+      <h3 class="font-bold text-2xl mb-6" style="color: #FF5722;">⏰ Prediksi Perawatan Proaktif</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="p-6 bg-yellow-50 border-2 border-yellow-400 rounded-xl">
+        <div class="flex items-center justify-between mb-3"><span class="text-3xl">🔋</span> <span class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold">Perhatian</span>
+        </div>
+        <h4 class="font-bold text-lg mb-2">Aki Kendaraan</h4>
+        <p class="text-sm text-gray-700 mb-2">Sudah 2 tahun sejak penggantian terakhir</p>
+        <p class="text-xs text-gray-600">Rekomendasi: Ganti dalam 2 bulan</p>
+       </div>
+       <div class="p-6 bg-green-50 border-2 border-green-400 rounded-xl">
+        <div class="flex items-center justify-between mb-3"><span class="text-3xl">🛢️</span> <span class="bg-green-400 text-green-900 px-3 py-1 rounded-full text-sm font-bold">Baik</span>
+        </div>
+        <h4 class="font-bold text-lg mb-2">Oli Mesin</h4>
+        <p class="text-sm text-gray-700 mb-2">Baru diganti 1.200 km yang lalu</p>
+        <p class="text-xs text-gray-600">Service berikutnya: 3.800 km lagi</p>
+       </div>
+       <div class="p-6 bg-red-50 border-2 border-red-400 rounded-xl">
+        <div class="flex items-center justify-between mb-3"><span class="text-3xl">🛞</span> <span class="bg-red-400 text-red-900 px-3 py-1 rounded-full text-sm font-bold">Urgent</span>
+        </div>
+        <h4 class="font-bold text-lg mb-2">Ban Depan</h4>
+        <p class="text-sm text-gray-700 mb-2">Ketebalan tapak 2mm (limit 1.6mm)</p>
+        <p class="text-xs text-gray-600">Segera ganti untuk keamanan!</p>
+       </div>
+      </div>
+     </div><!-- Laporan Kesehatan Digital -->
+     <div class="bg-white p-8 rounded-2xl shadow-2xl mt-8">
+      <h3 class="font-bold text-2xl mb-6" style="color: #FF5722;">📊 Laporan Kesehatan Digital Terakhir</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div>
+        <h4 class="font-bold text-lg mb-4">Status Komponen</h4>
+        <div class="space-y-3">
+         <div class="flex justify-between items-center"><span>Mesin</span>
+          <div class="flex items-center gap-2">
+           <div class="progress-bar w-32">
+            <div class="progress-fill" style="width: 90%; background: linear-gradient(90deg, #4CAF50, #66BB6A);"></div>
+           </div><span class="text-green-600 font-bold">90%</span>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span>Transmisi</span>
+          <div class="flex items-center gap-2">
+           <div class="progress-bar w-32">
+            <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #4CAF50, #66BB6A);"></div>
+           </div><span class="text-green-600 font-bold">85%</span>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span>Sistem Rem</span>
+          <div class="flex items-center gap-2">
+           <div class="progress-bar w-32">
+            <div class="progress-fill" style="width: 75%; background: linear-gradient(90deg, #FFC107, #FFD54F);"></div>
+           </div><span class="text-yellow-600 font-bold">75%</span>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span>Ban &amp; Suspensi</span>
+          <div class="flex items-center gap-2">
+           <div class="progress-bar w-32">
+            <div class="progress-fill" style="width: 60%; background: linear-gradient(90deg, #FF9800, #FFB74D);"></div>
+           </div><span class="text-orange-600 font-bold">60%</span>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4">Informasi Service Terakhir</h4>
+        <div class="space-y-2 text-sm">
+         <p><strong>Tanggal:</strong> 15 November 2024</p>
+         <p><strong>Teknisi:</strong> Budi Santoso</p>
+         <p><strong>Mileage:</strong> 12.450 km</p>
+         <p><strong>Pekerjaan:</strong> Ganti oli, filter udara, cek rem</p>
+         <p><strong>Biaya:</strong> Rp 185.000</p>
+        </div><button onclick="showHealthReport()" class="btn-primary text-white px-6 py-3 rounded-lg w-full mt-4 font-bold relative z-10">Lihat Laporan Lengkap</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Footer -->
+  <footer class="footer bg-gray-800 text-white py-12 px-6 border-t-4" style="border-top-color: #FF5722;">
+   <div class="container mx-auto">
+    <div class="grid md:grid-cols-4 gap-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4"><img src="https://raw.githubusercontent.com/saniaFN/io/5391a0e0f8a4829daea43b8ac466d2cee147f1ad/ikonmo-kel/logo.png" alt="MO-KEL Logo" class="h-10"> <span class="text-2xl font-bold" style="color: #FF5722;">MO-KEL</span>
+      </div>
+      <p class="text-gray-300 mb-4 leading-relaxed">Platform bengkel mobile terpercaya untuk solusi darurat kendaraan Anda. Ban pecah? Mogok? Kami siap membantu 24/7!</p>
+      <div class="flex gap-3"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition transform hover:scale-110"> <i class="fab fa-instagram"></i> </a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition transform hover:scale-110"> <i class="fab fa-facebook-f"></i> </a> <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition transform hover:scale-110"> <i class="fab fa-x-twitter"></i> </a> <button onclick="toggleAdminChat()" class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition transform hover:scale-110"> <i class="fab fa-whatsapp"></i> </button>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-bold text-lg mb-4" style="color: #FF5722;">Layanan</h4>
+      <ul class="space-y-2">
+       <li><a href="#kalkulator" class="text-gray-300 hover:text-orange-500 transition">Kalkulator Harga</a></li>
+       <li><a href="#diagnosis" class="text-gray-300 hover:text-orange-500 transition">Diagnosis Mandiri</a></li>
+       <li><a href="#tracking" class="text-gray-300 hover:text-orange-500 transition">Lacak Pesanan</a></li>
+       <li><a href="#pesan" class="text-gray-300 hover:text-orange-500 transition">Pesan Sekarang</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold text-lg mb-4" style="color: #FF5722;">Perusahaan</h4>
+      <ul class="space-y-2">
+       <li><a href="#beranda" class="text-gray-300 hover:text-orange-500 transition">Tentang Kami</a></li>
+       <li><a href="#info" class="text-gray-300 hover:text-orange-500 transition">Tim Pendiri</a></li>
+       <li><a href="#beranda" class="text-gray-300 hover:text-orange-500 transition">Cara Kerja</a></li>
+       <li><a href="#info" class="text-gray-300 hover:text-orange-500 transition">Hubungi Kami</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold text-lg mb-4" style="color: #FF5722;">Bantuan</h4>
+      <ul class="space-y-2">
+       <li><a href="#" onclick="toggleChat(); return false;" class="text-gray-300 hover:text-orange-500 transition">Chatbot AI</a></li>
+       <li><a href="#" onclick="toggleAdminChat(); return false;" class="text-gray-300 hover:text-orange-500 transition">Chat Admin</a></li>
+       <li><button onclick="showEmergency()" class="text-gray-300 hover:text-orange-500 transition text-left">Kontak Darurat</button></li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+     <p class="text-gray-400">© 2024 MO-KEL. All rights reserved. Made with ❤️ for Indonesia</p>
+    </div>
+   </div>
+  </footer><!-- Chatbot AI Toggle -->
+  <div class="chatbot-toggle" onclick="toggleChat()"><i class="fas fa-robot text-3xl"></i>
+  </div><!-- Admin Chat Toggle -->
+  <div class="admin-chat-toggle" onclick="toggleAdminChat()"><i class="fas fa-headset text-2xl"></i>
+  </div><!-- Chatbot AI Window -->
+  <div class="chatbot-window" id="chatbotWindow">
+   <div class="chatbot-header">
+    <div>
+     <h3 class="font-bold text-xl">🤖 MO-KEL AI Assistant</h3>
+     <p class="text-sm opacity-90">Tanya apa aja, saya siap bantu!</p>
+    </div><button onclick="toggleChat()" class="text-3xl hover:scale-110 transition">×</button>
+   </div>
+   <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-message">
+     <div class="chat-bubble bot">
+      Halo! Saya AI Assistant MO-KEL 🤖 Saya bisa bantu kamu dengan apa aja, bahkan di luar topik MO-KEL! Mau nanya seputar kendaraan, tips maintenance, atau ngobrol santai aja boleh kok! Ada yang bisa saya bantu? 😊
+     </div>
+    </div>
+   </div>
+   <div class="chatbot-input-area"><input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none"> <button onclick="sendMessage()" class="btn-primary text-white px-6 py-2 rounded-lg relative z-10"> <i class="fas fa-paper-plane"></i> </button>
+   </div>
+  </div><!-- Admin Chat Window -->
+  <div class="admin-chat-window" id="adminChatWindow">
+   <div class="chatbot-header admin-chat-header">
+    <div>
+     <h3 class="font-bold text-xl">👨‍💼 Chat Admin</h3>
+     <p class="text-sm opacity-90">Untuk keperluan mendadak</p>
+    </div><button onclick="toggleAdminChat()" class="text-3xl hover:scale-110 transition">×</button>
+   </div>
+   <div class="chatbot-messages" id="adminMessages">
+    <div class="chat-message">
+     <div class="chat-bubble bot">
+      Halo! Ini adalah jalur chat langsung dengan admin MO-KEL untuk keperluan mendadak atau urgent. Silakan sampaikan kebutuhan Anda, kami akan segera merespons! 🚨
+     </div>
+    </div>
+   </div>
+   <div class="chatbot-input-area"><input type="text" id="adminChatInput" placeholder="Ketik pesan urgent..." class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"> <button onclick="sendAdminMessage()" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition"> <i class="fas fa-paper-plane"></i> </button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            hero_title: "Bengkel & Montir Datang ke Lokasi Anda",
+            hero_subtitle: "Layanan darurat 24/7 untuk motor dan mobil Anda. Ban pecah? Mogok? Tambal ban? Cukup pesan, montir terdekat siap membantu!",
+            about_title: "Apa itu MO-KEL?",
+            about_description: "MO-KEL adalah platform inovatif yang menghubungkan Anda dengan bengkel dan montir profesional terdekat. Kami hadir untuk memberikan solusi cepat saat kendaraan Anda mengalami masalah, dari ban pecah, mogok, hingga service rutin - kapan saja dan di mana saja."
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('aboutTitle').textContent = config.about_title || defaultConfig.about_title;
+            document.getElementById('aboutDescription').textContent = config.about_description || defaultConfig.about_description;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["about_description", config.about_description || defaultConfig.about_description]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // User Authentication State
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let isDarkMode = false;
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            themeToggle.innerHTML = isDarkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
+
+        // Vehicle Types Data
+        const vehicleTypes = {
+            motor: [
+                'Skuter/Scooter',
+                'Sepeda Motor Sport',
+                'Motor Trail (Dirt Bike)',
+                'Motor Balap (Motocross/Racing)',
+                'Motor Touring'
+            ],
+            mobil: [
+                'Sedan',
+                'SUV (Sport Utility Vehicle)',
+                'MPV (Multi-Purpose Vehicle)',
+                'Hatchback',
+                'Truk',
+                'Pick-up',
+                'Bus',
+                'ATV (All-Terrain Vehicle)',
+                'Mobil Off-road',
+                'Mobil Hybrid'
+            ]
+        };
+
+        // Price Data (minimal estimates)
+        const priceData = {
+            motor: {
+                tambal: { min: 15000, max: 40000 },
+                ganti: { min: 150000, max: 500000 },
+                service: { min: 75000, max: 200000 },
+                oli: { min: 40000, max: 120000 },
+                aki: { min: 150000, max: 400000 },
+                rem: { min: 80000, max: 250000 },
+                mogok: { min: 50000, max: 150000 },
+                lengkap: { min: 200000, max: 500000 }
+            },
+            mobil: {
+                tambal: { min: 25000, max: 75000 },
+                ganti: { min: 300000, max: 2000000 },
+                service: { min: 150000, max: 500000 },
+                oli: { min: 100000, max: 400000 },
+                aki: { min: 350000, max: 1500000 },
+                rem: { min: 200000, max: 800000 },
+                mogok: { min: 100000, max: 300000 },
+                lengkap: { min: 500000, max: 1500000 }
+            }
+        };
+
+        // Mechanic/Workshop Data
+        const mechanicData = [
+            {
+                id: 1,
+                name: "AHASS Honda Resmi",
+                type: "Dealer Resmi",
+                verified: true,
+                rating: 4.9,
+                distance: 1.2,
+                estimatedTime: 8,
+                specialization: ["Motor Honda", "Service Rutin", "Spare Part Ori"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 2,
+                name: "Auto2000 Toyota Resmi",
+                type: "Dealer Resmi",
+                verified: true,
+                rating: 4.8,
+                distance: 1.5,
+                estimatedTime: 10,
+                specialization: ["Mobil Toyota", "Service Lengkap", "Garansi Resmi"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 3,
+                name: "Grand Sehat Auto Mall",
+                type: "Bengkel Besar",
+                verified: true,
+                rating: 4.7,
+                distance: 2.1,
+                estimatedTime: 12,
+                specialization: ["Semua Merk", "Body Repair", "Cat & Polish"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 4,
+                name: "Astra Otoservice",
+                type: "Bengkel Besar",
+                verified: true,
+                rating: 4.8,
+                distance: 2.8,
+                estimatedTime: 15,
+                specialization: ["Multi Brand", "Service Berkala", "Tune Up"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 5,
+                name: "Bengkel Budi Motor",
+                type: "Mitra Montir",
+                verified: true,
+                rating: 4.6,
+                distance: 0.8,
+                estimatedTime: 5,
+                specialization: ["Motor", "Service Cepat", "Harga Terjangkau"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 6,
+                name: "Tambal Ban 24 Jam - Pak Joko",
+                type: "Mitra Montir",
+                verified: true,
+                rating: 4.5,
+                distance: 0.5,
+                estimatedTime: 3,
+                specialization: ["Tambal Ban", "Ganti Ban", "Panggilan 24/7"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 7,
+                name: "Service Motor Kilat - Mas Andi",
+                type: "Mitra Montir",
+                verified: true,
+                rating: 4.7,
+                distance: 1.0,
+                estimatedTime: 7,
+                specialization: ["Motor Sport", "Modifikasi", "Tune Up"],
+                phone: "Via Chat Admin"
+            },
+            {
+                id: 8,
+                name: "Bengkel Mobil Express - Pak Rahmat",
+                type: "Mitra Montir",
+                verified: true,
+                rating: 4.6,
+                distance: 1.8,
+                estimatedTime: 11,
+                specialization: ["Mobil", "AC Mobil", "Electrical"],
+                phone: "Via Chat Admin"
+            }
+        ];
+
+        function updateVehicleTypes() {
+            const category = document.getElementById('vehicleCategory').value;
+            const typeSelect = document.getElementById('vehicleType');
+            const typeSection = document.getElementById('vehicleTypeSection');
+            
+            if (category) {
+                typeSection.style.display = 'block';
+                typeSelect.innerHTML = '<option value="">Pilih Tipe</option>';
+                vehicleTypes[category].forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type;
+                    typeSelect.appendChild(option);
+                });
+            } else {
+                typeSection.style.display = 'none';
+            }
+        }
+
+        function calculatePrice(event) {
+            event.preventDefault();
+            
+            const category = document.getElementById('vehicleCategory').value;
+            const service = document.getElementById('serviceType').value;
+            
+            if (!category || !service) {
+                showToast('Silakan lengkapi semua pilihan', 'error');
+                return;
+            }
+            
+            const price = priceData[category][service];
+            const resultDiv = document.getElementById('calculatorResult');
+            const priceRangeDiv = document.getElementById('priceRange');
+            const priceNoteDiv = document.getElementById('priceNote');
+            
+            priceRangeDiv.textContent = `Rp ${price.min.toLocaleString('id-ID')} - Rp ${price.max.toLocaleString('id-ID')}`;
+            priceNoteDiv.textContent = `Estimasi kasar untuk ${category === 'motor' ? 'motor' : 'mobil'}`;
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Diagnosis System
+        const diagnosisData = {
+            mogok: {
+                icon: '🚫',
+                title: 'Kendaraan Mogok',
+                description: 'Kemungkinan masalah: aki lemah, busi rusak, sistem bahan bakar bermasalah, atau starter bermasalah.',
+                suggestions: [
+                    '🔋 Cek dan ganti aki jika perlu',
+                    '⚡ Periksa dan ganti busi',
+                    '⛽ Cek sistem bahan bakar',
+                    '🔧 Service sistem starter'
+                ]
+            },
+            ban: {
+                icon: '🛞',
+                title: 'Masalah Ban',
+                description: 'Ban pecah, bocor, atau kempes bisa sangat berbahaya. Segera perbaiki untuk keselamatan berkendara.',
+                suggestions: [
+                    '🔧 Tambal ban bocor',
+                    '🛞 Ganti ban jika rusak parah',
+                    '💨 Isi angin ke tekanan yang tepat',
+                    '🔍 Cek kondisi ban lainnya'
+                ]
+            },
+            suara: {
+                icon: '🔊',
+                title: 'Suara Aneh',
+                description: 'Suara tidak normal bisa mengindikasikan masalah pada komponen mesin, knalpot, atau sistem rem.',
+                suggestions: [
+                    '🔧 Periksa komponen mesin',
+                    '🔩 Cek baut-baut yang longgar',
+                    '💨 Service knalpot',
+                    '🛑 Periksa sistem rem'
+                ]
+            },
+            getaran: {
+                icon: '📳',
+                title: 'Getaran Tidak Normal',
+                description: 'Getaran berlebihan bisa disebabkan oleh masalah pada ban, balancing, atau suspensi.',
+                suggestions: [
+                    '⚖️ Balancing dan spooring roda',
+                    '🔧 Periksa suspensi',
+                    '🛞 Cek kondisi ban',
+                    '🔩 Periksa baut roda'
+                ]
+            },
+            rem: {
+                icon: '🛑',
+                title: 'Masalah Rem',
+                description: 'Rem tidak pakem atau berbunyi sangat berbahaya! Segera service untuk keselamatan Anda.',
+                suggestions: [
+                    '🔧 Ganti kampas rem',
+                    '💧 Cek dan ganti minyak rem',
+                    '🔧 Service kaliper rem',
+                    '🔍 Periksa cakram rem'
+                ]
+            },
+            asap: {
+                icon: '💨',
+                title: 'Asap Berlebihan',
+                description: 'Asap berlebihan mengindikasikan pembakaran tidak sempurna atau kebocoran oli.',
+                suggestions: [
+                    '🛢️ Ganti oli mesin',
+                    '⚙️ Service sistem pembakaran',
+                    '🔍 Cek kebocoran oli',
+                    '⚙️ Tune-up mesin'
+                ]
+            }
+        };
+
+        function diagnosisNext(issue) {
+            const data = diagnosisData[issue];
+            const resultDiv = document.getElementById('diagnosisResult');
+            const stepsDiv = document.getElementById('diagnosisSteps');
+            
+            document.getElementById('diagnosisIcon').textContent = data.icon;
+            document.getElementById('diagnosisTitle').textContent = data.title;
+            document.getElementById('diagnosisDescription').textContent = data.description;
+            
+            const suggestionsList = document.getElementById('diagnosisSuggestions');
+            suggestionsList.innerHTML = '';
+            data.suggestions.forEach(suggestion => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2 text-gray-700';
+                li.innerHTML = `<span class="text-orange-500">✓</span> ${suggestion}`;
+                suggestionsList.appendChild(li);
+            });
+            
+            stepsDiv.style.display = 'none';
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetDiagnosis() {
+            document.getElementById('diagnosisSteps').style.display = 'block';
+            document.getElementById('diagnosisResult').style.display = 'none';
+        }
+
+        // AI Chatbot with smart responses
+        const chatResponses = {
+            harga: 'Untuk harga, kamu bisa cek di Kalkulator Harga di menu atas! Tinggal pilih jenis kendaraan dan layanan yang dibutuhkan, langsung keluar estimasinya. Harganya transparan kok, mulai dari puluhan ribu untuk tambal ban sampai ratusan ribu untuk service lengkap 💰',
+            layanan: 'MO-KEL punya banyak layanan: Tambal ban, ganti ban, service rutin, ganti oli, ganti aki, service rem, bantuan darurat mogok, dan service lengkap. Semua teknisi datang langsung ke lokasi kamu! 🔧',
+            darurat: 'Untuk panggilan darurat, langsung aja klik tombol Darurat (yang merah) di pojok kanan atas atau chat via Admin Chat. Teknisi kami siap 24/7 untuk bantu kamu! 🚨',
+            cara: 'Gampang banget! 1) Pilih layanan yang dibutuhkan 2) Isi detail kendaraan dan lokasi 3) Konfirmasi pesanan 4) Pilih montir terdekat 5) Teknisi akan datang ke lokasimu. Kamu bisa lacak posisi teknisi secara real-time loh! 📱',
+            halo: 'Halo juga! 👋 Ada yang bisa aku bantu? Mau tanya soal layanan MO-KEL atau ngobrol santai aja boleh!',
+            hai: 'Hai! Senang bisa bantu kamu hari ini! 😊',
+            thanks: 'Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lagi jangan ragu ya! 🙏',
+            terima: 'Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lagi jangan ragu ya! 🙏',
+            bagus: 'Wah senangnya! Makasih ya udah suka sama MO-KEL 😍',
+            mantap: 'Mantap jiwa! 🔥 Ada lagi yang mau ditanyakan?',
+            keren: 'Makasih! Tim MO-KEL selalu berusaha memberikan yang terbaik 💪',
+            default: [
+                'Hmm, pertanyaan menarik! Bisa dijelasin lebih detail? Atau kalau mau langsung bicara sama admin, bisa klik tombol chat admin yang hijau 😊',
+                'Aku masih belajar nih! Tapi kalau kamu butuh bantuan urgent, bisa langsung chat admin atau klik tombol Darurat 🚨',
+                'Wah pertanyaannya unik! Coba dijelasin lebih spesifik atau langsung hubungi tim kami via Chat Admin ya! 💬'
+            ]
+        };
+
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('harga') || lowerMessage.includes('biaya') || lowerMessage.includes('tarif')) {
+                return chatResponses.harga;
+            } else if (lowerMessage.includes('layanan') || lowerMessage.includes('service') || lowerMessage.includes('servis')) {
+                return chatResponses.layanan;
+            } else if (lowerMessage.includes('darurat') || lowerMessage.includes('emergency') || lowerMessage.includes('urgent')) {
+                return chatResponses.darurat;
+            } else if (lowerMessage.includes('cara') || lowerMessage.includes('bagaimana') || lowerMessage.includes('gimana')) {
+                return chatResponses.cara;
+            } else if (lowerMessage.includes('halo') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return chatResponses.halo;
+            } else if (lowerMessage.includes('hai')) {
+                return chatResponses.hai;
+            } else if (lowerMessage.includes('thanks') || lowerMessage.includes('thank') || lowerMessage.includes('makasih')) {
+                return chatResponses.thanks;
+            } else if (lowerMessage.includes('terima kasih')) {
+                return chatResponses.terima;
+            } else if (lowerMessage.includes('bagus') || lowerMessage.includes('oke') || lowerMessage.includes('ok')) {
+                return chatResponses.bagus;
+            } else if (lowerMessage.includes('mantap') || lowerMessage.includes('top')) {
+                return chatResponses.mantap;
+            } else if (lowerMessage.includes('keren') || lowerMessage.includes('hebat')) {
+                return chatResponses.keren;
+            } else {
+                const defaults = chatResponses.default;
+                return defaults[Math.floor(Math.random() * defaults.length)];
+            }
+        }
+
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatbotWindow');
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleAdminChat() {
+            const adminWindow = document.getElementById('adminChatWindow');
+            adminWindow.style.display = adminWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('chatMessages');
+                
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'chat-message user';
+                userMessageDiv.innerHTML = `<div class="chat-bubble user">${message}</div>`;
+                messagesContainer.appendChild(userMessageDiv);
+                
+                input.value = '';
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'chat-message typing-indicator';
+                typingDiv.innerHTML = `
+                    <div class="chat-bubble bot">
+                        <div class="typing-indicator">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.appendChild(typingDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                setTimeout(() => {
+                    typingDiv.remove();
+                    const botMessageDiv = document.createElement('div');
+                    botMessageDiv.className = 'chat-message';
+                    botMessageDiv.innerHTML = `<div class="chat-bubble bot">${getAIResponse(message)}</div>`;
+                    messagesContainer.appendChild(botMessageDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1500);
+            }
+        }
+
+        function sendAdminMessage() {
+            const input = document.getElementById('adminChatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('adminMessages');
+                
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'chat-message user';
+                userMessageDiv.innerHTML = `<div class="chat-bubble admin">${message}</div>`;
+                messagesContainer.appendChild(userMessageDiv);
+                
+                input.value = '';
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                setTimeout(() => {
+                    const botMessageDiv = document.createElement('div');
+                    botMessageDiv.className = 'chat-message';
+                    botMessageDiv.innerHTML = `<div class="chat-bubble bot">Terima kasih atas pesannya! Admin kami sedang meninjau dan akan segera merespons. Untuk bantuan lebih cepat, gunakan tombol Darurat di navbar 🚨</div>`;
+                    messagesContainer.appendChild(botMessageDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 2000);
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        document.getElementById('adminChatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendAdminMessage();
+        });
+
+        // Tracking
+        function trackOrder() {
+            const trackingNumber = document.getElementById('trackingNumber').value;
+            if (trackingNumber) {
+                document.getElementById('trackingResult').style.display = 'block';
+                document.getElementById('trackingResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                showToast('Silakan masukkan nomor pesanan', 'error');
+            }
+        }
+
+        function callTechnician() {
+            toggleAdminChat();
+            showToast('Silakan hubungi teknisi via Chat Admin 📞', 'success');
+        }
+
+        // Order Submission with Mechanic Selection
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            // Check if user is logged in
+            if (!isLoggedIn) {
+                const confirmModal = document.createElement('div');
+                confirmModal.className = 'modal';
+                confirmModal.style.display = 'flex';
+                confirmModal.innerHTML = `
+                    <div class="modal-content text-center">
+                        <h2 class="text-3xl font-bold mb-4" style="color: #FF5722;">🔐 Login Diperlukan</h2>
+                        <p class="text-lg mb-6">Anda harus login atau register terlebih dahulu untuk melihat rekomendasi bengkel dan montir terdekat.</p>
+                        <div class="flex gap-4">
+                            <button onclick="this.closest('.modal').remove()" class="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-gray-600 transition">Batal</button>
+                            <button onclick="this.closest('.modal').remove(); showLogin();" class="flex-1 btn-primary text-white px-6 py-3 rounded-lg font-bold relative z-10">Login Sekarang</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(confirmModal);
+                return;
+            }
+            
+            const services = Array.from(document.querySelectorAll('input[name="services"]:checked'));
+            if (services.length === 0) {
+                showToast('Pilih minimal satu layanan', 'error');
+                return;
+            }
+            
+            const vehicleType = document.getElementById('orderVehicleType').value;
+            const problem = document.getElementById('problem').value;
+            const location = document.getElementById('location').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!vehicleType || !location || !phone) {
+                showToast('Mohon lengkapi semua data', 'error');
+                return;
+            }
+            
+            // Show mechanic selection modal
+            showMechanicSelection(services, vehicleType, problem, location, phone);
+        }
+
+        function showMechanicSelection(services, vehicleType, problem, location, phone) {
+            // Sort mechanics by distance
+            const sortedMechanics = [...mechanicData].sort((a, b) => a.distance - b.distance);
+            
+            const mechanicModal = document.createElement('div');
+            mechanicModal.className = 'modal';
+            mechanicModal.style.display = 'flex';
+            mechanicModal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold" style="color: #FF5722;">🏪 Pilih Bengkel & Montir Terdekat</h2>
+                        <button onclick="this.closest('.modal').remove()" class="text-3xl hover:scale-110 transition">&times;</button>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6">Berikut adalah rekomendasi bengkel dan montir terpercaya di sekitar lokasi Anda (${location})</p>
+                    
+                    <div class="space-y-4 max-h-96 overflow-y-auto mb-6">
+                        ${sortedMechanics.map(mechanic => `
+                            <div class="mechanic-card" onclick="selectMechanic(${mechanic.id})">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h3 class="font-bold text-xl mb-1" style="color: #FF5722;">${mechanic.name}</h3>
+                                        <p class="text-sm text-gray-600">${mechanic.type}</p>
+                                    </div>
+                                    ${mechanic.verified ? '<span class="verified-badge"><i class="fas fa-check-circle"></i> Terverifikasi</span>' : ''}
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-3 mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-star text-yellow-500"></i>
+                                        <span class="font-semibold">${mechanic.rating}</span>
+                                        <span class="text-sm text-gray-600">(Rating)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                        <span class="font-semibold">${mechanic.distance} km</span>
+                                        <span class="text-sm text-gray-600">dari Anda</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-clock text-blue-500"></i>
+                                        <span class="font-semibold">~${mechanic.estimatedTime} menit</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-phone text-green-500"></i>
+                                        <span class="text-sm">${mechanic.phone}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border-t pt-3">
+                                    <p class="text-sm font-semibold mb-2">Spesialisasi:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${mechanic.specialization.map(spec => `
+                                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-semibold">${spec}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <button onclick="confirmMechanicSelection(${mechanic.id}, event)" class="btn-primary text-white px-6 py-3 rounded-lg w-full mt-4 font-bold relative z-10">
+                                    Pilih Bengkel Ini
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(mechanicModal);
+        }
+
+        function selectMechanic(mechanicId) {
+            // Remove selection from all cards
+            document.querySelectorAll('.mechanic-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Add selection to clicked card
+            event.currentTarget.classList.add('selected');
+        }
+
+        function confirmMechanicSelection(mechanicId, event) {
+            event.stopPropagation();
+            
+            const mechanic = mechanicData.find(m => m.id === mechanicId);
+            const orderNumber = 'MK-' + Date.now().toString().slice(-8);
+            
+            // Close mechanic modal
+            const modal = event.target.closest('.modal');
+            if (modal) modal.remove();
+            
+            // Show success confirmation
+            const successModal = document.createElement('div');
+            successModal.className = 'modal';
+            successModal.style.display = 'flex';
+            successModal.innerHTML = `
+                <div class="modal-content text-center">
+                    <div class="text-7xl mb-4">✅</div>
+                    <h2 class="text-3xl font-bold mb-4" style="color: #FF5722;">Pesanan Berhasil!</h2>
+                    <div class="bg-orange-50 p-6 rounded-xl mb-6">
+                        <p class="text-lg font-bold mb-2">Nomor Pesanan Anda:</p>
+                        <p class="text-4xl font-bold mb-4" style="color: #FF5722;">${orderNumber}</p>
+                        <p class="text-sm text-gray-600">Simpan nomor ini untuk tracking pesanan</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl mb-6 text-left border-2 border-orange-200">
+                        <h3 class="font-bold text-xl mb-4" style="color: #FF5722;">Detail Bengkel:</h3>
+                        <p class="mb-2"><strong>Nama:</strong> ${mechanic.name}</p>
+                        <p class="mb-2"><strong>Jarak:</strong> ${mechanic.distance} km dari lokasi Anda</p>
+                        <p class="mb-2"><strong>Estimasi Tiba:</strong> ~${mechanic.estimatedTime} menit</p>
+                        <p class="mb-2"><strong>Kontak:</strong> ${mechanic.phone}</p>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6">Teknisi dari <strong>${mechanic.name}</strong> akan segera menghubungi Anda dan menuju lokasi! 🚗</p>
+                    
+                    <div class="flex gap-4">
+                        <button onclick="this.closest('.modal').remove(); navigateTo('tracking');" class="flex-1 btn-primary text-white px-6 py-3 rounded-lg font-bold relative z-10">Lacak Pesanan</button>
+                        <button onclick="this.closest('.modal').remove();" class="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-gray-600 transition">Tutup</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successModal);
+            
+            // Reset form
+            document.getElementById('orderForm').reset();
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-24 right-6 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slideIn`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function showNotifications() {
+            showToast('🔔 Anda punya 3 notifikasi baru! Teknisi sudah 85% menuju lokasi Anda.', 'success');
+        }
+
+        function showEmergency() {
+            const confirmDiv = document.createElement('div');
+            confirmDiv.className = 'modal';
+            confirmDiv.style.display = 'flex';
+            confirmDiv.innerHTML = `
+                <div class="modal-content text-center">
+                    <h2 class="text-3xl font-bold mb-4" style="color: #FF5722;">🚨 Panggilan Darurat</h2>
+                    <p class="text-lg mb-6">Hubungi admin untuk bantuan darurat? Tim kami akan segera merespons via Chat Admin.</p>
+                    <div class="flex gap-4">
+                        <button onclick="this.closest('.modal').remove()" class="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-gray-600 transition">Batal</button>
+                        <button onclick="toggleAdminChat(); showToast('Chat Admin dibuka! Silakan sampaikan kebutuhan darurat Anda 🚨', 'success'); this.closest('.modal').remove();" class="flex-1 btn-primary text-white px-6 py-3 rounded-lg font-bold relative z-10">Ya, Hubungi Admin</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(confirmDiv);
+        }
+
+        function showHealthReport() {
+            showToast('Laporan kesehatan lengkap akan dikirim ke email Anda 📧', 'success');
+        }
+
+        // Login & Register Functions
+        function showLogin() {
+            const loginModal = document.createElement('div');
+            loginModal.className = 'modal';
+            loginModal.style.display = 'flex';
+            loginModal.innerHTML = `
+                <div class="modal-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold" style="color: #FF5722;">🔐 Masuk ke Akun</h2>
+                        <button onclick="this.closest('.modal').remove()" class="text-3xl hover:scale-110 transition">&times;</button>
+                    </div>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-4">
+                            <label class="block font-bold mb-2">Email atau Nomor HP:</label>
+                            <input type="text" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="loginEmail">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block font-bold mb-2">Password:</label>
+                            <input type="password" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="loginPassword">
+                        </div>
+                        <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg w-full font-bold text-lg relative z-10">Masuk</button>
+                        <p class="text-center mt-4 text-gray-600">Belum punya akun? <a href="#" onclick="this.closest('.modal').remove(); showRegister();" class="text-orange-600 font-bold">Daftar di sini</a></p>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(loginModal);
+        }
+
+        function showRegister() {
+            const registerModal = document.createElement('div');
+            registerModal.className = 'modal';
+            registerModal.style.display = 'flex';
+            registerModal.innerHTML = `
+                <div class="modal-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold" style="color: #FF5722;">📝 Daftar Akun Baru</h2>
+                        <button onclick="this.closest('.modal').remove()" class="text-3xl hover:scale-110 transition">&times;</button>
+                    </div>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="mb-4">
+                            <label class="block font-bold mb-2">Nama Lengkap:</label>
+                            <input type="text" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="registerName">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block font-bold mb-2">Email:</label>
+                            <input type="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="registerEmail">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block font-bold mb-2">Nomor HP:</label>
+                            <input type="tel" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="registerPhone" placeholder="0800-0000-0000">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block font-bold mb-2">Password:</label>
+                            <input type="password" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none" id="registerPassword">
+                        </div>
+                        <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg w-full font-bold text-lg relative z-10">Daftar</button>
+                        <p class="text-center mt-4 text-gray-600">Sudah punya akun? <a href="#" onclick="this.closest('.modal').remove(); showLogin();" class="text-orange-600 font-bold">Masuk di sini</a></p>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(registerModal);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            
+            // Simulate login
+            isLoggedIn = true;
+            currentUser = {
+                name: email.split('@')[0],
+                email: email
+            };
+            
+            // Update UI
+            document.getElementById('loginBtn').textContent = currentUser.name;
+            document.getElementById('loginBtn').onclick = () => showToast('Sudah login sebagai ' + currentUser.name, 'success');
+            document.getElementById('registerBtn').textContent = 'Logout';
+            document.getElementById('registerBtn').onclick = handleLogout;
+            
+            // Close modal
+            event.target.closest('.modal').remove();
+            
+            showToast('Login berhasil! Selamat datang, ' + currentUser.name + ' 👋', 'success');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            
+            // Simulate registration
+            isLoggedIn = true;
+            currentUser = {
+                name: name,
+                email: email
+            };
+            
+            // Update UI
+            document.getElementById('loginBtn').textContent = currentUser.name;
+            document.getElementById('loginBtn').onclick = () => showToast('Sudah login sebagai ' + currentUser.name, 'success');
+            document.getElementById('registerBtn').textContent = 'Logout';
+            document.getElementById('registerBtn').onclick = handleLogout;
+            
+            // Close modal
+            event.target.closest('.modal').remove();
+            
+            showToast('Pendaftaran berhasil! Selamat datang di MO-KEL, ' + currentUser.name + ' 🎉', 'success');
+        }
+
+        function handleLogout() {
+            isLoggedIn = false;
+            currentUser = null;
+            
+            // Reset UI
+            document.getElementById('loginBtn').textContent = 'Masuk';
+            document.getElementById('loginBtn').onclick = showLogin;
+            document.getElementById('registerBtn').textContent = 'Daftar';
+            document.getElementById('registerBtn').onclick = showRegister;
+            
+            showToast('Logout berhasil! Sampai jumpa lagi 👋', 'success');
+        }
+
+        // Page Navigation System
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active-nav');
+                });
+                const activeLink = document.querySelector(`a[href="#${pageId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active-nav');
+                }
+            }
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('href').substring(1);
+                navigateTo(pageId);
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('beranda');
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a2a8828463dfd8b',t:'MTc2MzgzNjU4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
